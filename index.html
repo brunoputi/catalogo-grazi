@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catálogo Grazi Costa Boutique</title>
+<meta name="claude:search" content="Ferramenta para montar catálogos de moda no formato story (9:16) e exportar em PDF. A pessoa envia as fotos das peças, preenche nome, tamanhos e preço com atalhos de toque e gera o PDF com capa, etiquetas de preço numeradas e página final de contato. Visual preto e branco elegante, feito para usar no celular. Também chamado de gerador de catálogo, lookbook ou catálogo de roupas em PDF.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e6e6e6,#2a2a2a);--soft:light-dark(#f5f4f2,#1a1a1a);--acc:#b3121f;--inv:light-dark(#111,#f2f2f2);--invt:light-dark(#fff,#111);--sb:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + var(--sb))}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;background:var(--inv);color:var(--invt);font-weight:600;font-size:15px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.45}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--inv);color:var(--invt);display:grid;place-items:center;font-family:"Bodoni Moda",serif;font-size:19px;flex:none}
+header h1{font-size:22px}
+header p{margin:0;font-size:12px;color:var(--mut)}
+</style>
+<header><div class="wrap"><div class="logo">GC</div><div><h1>Catálogo</h1><p>Grazi Costa Boutique · fotos → PDF</p></div></div></header>
+
+<style>
+.tab{padding-top:16px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar .grow{flex:1 1 160px}
+.stat{font-size:14px;color:var(--mut)}
+.stat b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:780px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--soft);padding:0;display:block;width:100%}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .n{position:absolute;top:6px;left:6px;background:rgba(255,255,255,.92);color:#111;font-size:11px;font-weight:600;padding:1px 7px;border-radius:20px}
+.card .t{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:10.5px;line-height:1.25;text-align:left}
+.card .t b{display:block;font-size:12px}
+.card .miss{color:#ffb4b4}
+.card.sel{outline:3px solid var(--acc);outline-offset:-3px}
+.card.sel::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center}
+.empty h2{font-size:30px;margin-bottom:8px}
+.empty p{color:var(--mut);margin:0 auto 18px;max-width:420px;font-size:15px}
+.steps{display:grid;gap:8px;text-align:left;max-width:380px;margin:0 auto 20px;font-size:14px}
+.steps div{display:flex;gap:10px;align-items:baseline}
+.steps span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--inv);color:var(--invt);font-size:12px;display:grid;place-items:center}
+.selbar{position:fixed;left:0;right:0;bottom:calc(64px + var(--sb));background:var(--bg);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;z-index:20;flex-wrap:wrap}
+.selbar .stat{flex:1 1 100%}
+</style>
+<main>
+<section class="tab wrap" id="t-pecas">
+  <input type="file" id="fileIn" accept="image/*" multiple hidden>
+  <div class="bar" id="topbar">
+    <button class="btn grow" id="addBtn">+ Adicionar fotos</button>
+    <button class="btn ghost" id="selBtn">Selecionar</button>
+    <div class="stat" id="stat" style="flex-basis:100%"></div>
+  </div>
+  <div id="prog" class="stat hide"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty hide" id="empty">
+    <h2>Novo catálogo</h2>
+    <p>Escolha todas as fotos de uma vez na galeria. Depois é só tocar em cada peça e preencher com os atalhos.</p>
+    <div class="steps">
+      <div><span>1</span>Adicione as fotos (pode selecionar 100 de uma vez)</div>
+      <div><span>2</span>Toque na peça, toque no nome e no preço, “Próxima”</div>
+      <div><span>3</span>Ajuste a capa e gere o PDF</div>
+    </div>
+    <button class="btn" id="addBtn2">+ Adicionar fotos</button>
+  </div>
+  <div class="selbar hide" id="selbar">
+    <div class="stat" id="selStat"></div>
+    <button class="btn" id="bulkBtn">Preencher selecionadas</button>
+    <button class="btn ghost" id="selAll">Todas</button>
+    <button class="btn ghost" id="delSel">Excluir</button>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:18px}
+@media(min-width:760px){.two{grid-template-columns:300px minmax(0,1fr);align-items:start}}
+.prev{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:14px;background:var(--soft);display:block;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:10px;background:var(--soft);font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--inv);color:var(--invt)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--ink);margin:6px 0}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+fieldset{border:0;border-top:1px solid var(--line);padding:6px 0 4px;margin:18px 0 0}
+legend{font-family:"Bodoni Moda",serif;font-size:21px;padding:10px 0 0}
+.pv-tabs{display:flex;gap:6px;justify-content:center;margin-top:10px}
+</style>
+<section class="tab wrap hide" id="t-capa">
+  <div class="two">
+    <div>
+      <canvas class="prev" id="capPrev"></canvas>
+      <div class="pv-tabs seg" id="pvSeg">
+        <button data-v="cover" aria-pressed="true">Capa</button>
+        <button data-v="sample">Peça</button>
+        <button data-v="end">Final</button>
+      </div>
+    </div>
+    <div>
+      <fieldset style="margin-top:0;border-top:0"><legend>Capa</legend>
+        <label for="c-top">Frase de cima</label><input id="c-top" data-k="top">
+        <label for="c-title">Título grande</label><input id="c-title" data-k="title">
+        <div class="row2">
+          <div><label for="c-sub1">Linha esquerda</label><input id="c-sub1" data-k="sub1"></div>
+          <div><label for="c-sub2">Linha direita</label><input id="c-sub2" data-k="sub2"></div>
+        </div>
+        <label>Foto da capa</label>
+        <div class="bar" style="margin:0">
+          <button class="btn ghost grow" id="coverBtn">Escolher foto da capa</button>
+          <button class="btn ghost" id="coverClr">Usar 1ª peça</button>
+        </div>
+        <input type="file" id="coverIn" accept="image/*" hidden>
+        <label class="chk"><input type="checkbox" data-k="coverOn"> Incluir capa</label>
+      </fieldset>
+      <fieldset><legend>Etiqueta das peças</legend>
+        <label>Estilo</label>
+        <div class="seg" data-seg="style">
+          <button data-v="classico">Clássico</button><button data-v="etiqueta">Etiqueta</button><button data-v="elegante">Elegante</button>
+        </div>
+        <label>Posição</label>
+        <div class="seg" data-seg="pos">
+          <button data-v="esq">Esquerda</button><button data-v="centro">Centro</button><button data-v="dir">Direita</button>
+        </div>
+        <label>Cor do texto (Clássico)</label>
+        <div class="seg" data-seg="color">
+          <button data-v="auto">Automática</button><button data-v="preto">Preto</button><button data-v="branco">Branco</button>
+        </div>
+        <label class="chk"><input type="checkbox" data-k="num"> Numerar as peças (cliente pede “quero a nº 12”)</label>
+        <label>Cor de destaque</label>
+        <div class="sw" id="sw"></div>
+      </fieldset>
+      <fieldset><legend>Loja e página final</legend>
+        <label for="c-store">Nome da loja</label><input id="c-store" data-k="store">
+        <div class="row2">
+          <div><label for="c-wpp">WhatsApp</label><input id="c-wpp" data-k="wpp" inputmode="tel" placeholder="(41) 99999-9999"></div>
+          <div><label for="c-insta">Instagram</label><input id="c-insta" data-k="insta"></div>
+        </div>
+        <label for="c-notes">Observações (pagamento, entrega, trocas)</label>
+        <textarea id="c-notes" data-k="notes" rows="3"></textarea>
+        <label class="chk"><input type="checkbox" data-k="endOn"> Incluir página final “Como comprar”</label>
+        <label class="chk"><input type="checkbox" data-k="listOn"> Incluir lista de preços no fim</label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{max-width:560px;margin:0 auto}
+.exp h2{font-size:32px;margin:6px 0 6px}
+.big{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.big div{flex:1 1 120px;background:var(--soft);border-radius:14px;padding:14px}
+.big b{display:block;font-size:30px;font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.1}
+.big span{font-size:13px;color:var(--mut)}
+.warn{background:light-dark(#fff3f3,#2a1414);border-radius:12px;padding:12px 14px;font-size:14px;margin:10px 0}
+.warn button{text-decoration:underline;font-weight:600;color:var(--acc);padding:0}
+.pbar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin:12px 0 6px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.out{display:grid;gap:10px;margin-top:14px}
+.copy{margin-top:26px}
+.copy textarea{font-size:14px;height:150px}
+</style>
+<section class="tab wrap hide" id="t-pdf">
+  <div class="exp">
+    <h2>Gerar PDF</h2>
+    <div class="big"><div><b id="e-pages">0</b><span>páginas</span></div><div><b id="e-size">–</b><span>tamanho estimado</span></div></div>
+    <div id="e-warn"></div>
+    <label>Qualidade</label>
+    <div class="seg" data-seg="quality">
+      <button data-v="leve">Leve · ideal p/ WhatsApp</button><button data-v="alta">Alta</button>
+    </div>
+    <label for="e-name">Nome do arquivo</label><input id="e-name">
+    <div style="margin-top:16px"><button class="btn acc" style="width:100%" id="genBtn">Gerar PDF</button></div>
+    <div id="e-prog" class="hide"><div class="pbar"><i id="e-bar"></i></div><div class="stat" id="e-txt"></div></div>
+    <div class="out hide" id="e-out">
+      <button class="btn" id="shareBtn">Enviar (WhatsApp, e-mail…)</button>
+      <button class="btn ghost" id="saveBtn">Baixar PDF</button>
+      <div class="stat" id="e-done"></div>
+    </div>
+    <div class="copy">
+      <label for="e-list">Lista de preços em texto (para colar no WhatsApp)</label>
+      <textarea id="e-list" readonly></textarea>
+      <button class="btn ghost" id="copyBtn" style="margin-top:8px">Copiar lista</button>
+    </div>
+    <div style="margin-top:34px;border-top:1px solid var(--line);padding-top:16px">
+      <button class="btn ghost" id="resetBtn">Começar catálogo novo</button>
+      <p class="stat">Apaga fotos e preços deste aparelho. Capa, estilo e contato continuam salvos.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:var(--sb);z-index:30}
+nav button{flex:1;min-height:64px;font-size:13px;font-weight:500;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button svg{width:22px;height:22px}
+nav button[aria-current=true]{color:var(--ink)}
+nav button[aria-current=true] svg{stroke:var(--acc)}
+</style>
+<nav>
+  <button data-t="pecas" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="12" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="12" rx="1.5"/><path d="M3 19h18"/></svg>Peças</button>
+  <button data-t="capa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 15h6M10 18h4"/></svg>Capa e estilo</button>
+  <button data-t="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Gerar PDF</button>
+</nav>
+
+<style>
+.ed{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;flex-direction:column}
+.ed-top{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--line)}
+.ed-top b{flex:1;text-align:center;font-weight:600;font-size:15px}
+.ico{min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;font-size:20px}
+.ed-body{flex:1;overflow-y:auto;padding:12px 16px 20px}
+.ed-in{display:grid;gap:14px}
+@media(min-width:720px){.ed-in{grid-template-columns:280px minmax(0,1fr);max-width:900px;margin:0 auto}}
+.ed .prev{max-width:none;width:auto;height:38vh;max-height:500px;aspect-ratio:9/16;margin:0 auto}
+@media(min-width:720px){.ed .prev{height:auto;width:100%}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.chips button{flex:none;min-height:38px;padding:0 12px;border-radius:20px;border:1px solid var(--line);font-size:13px;font-weight:500;white-space:nowrap}
+.chips button.on{background:var(--inv);color:var(--invt);border-color:var(--inv)}
+.ed label{margin-top:4px}
+.ed-foot{display:flex;gap:8px;padding:10px 12px calc(10px + var(--sb));border-top:1px solid var(--line)}
+.ed-foot .btn{flex:1;padding:0 8px;font-size:14px}
+.inl{display:flex;gap:8px;align-items:center}
+.inl input[type=range]{min-height:0;padding:0;border:0;accent-color:var(--acc)}
+.priceIn{font-size:20px!important;font-weight:600}
+#f-name,#f-det,#b-name,#b-det{text-transform:uppercase}
+</style>
+<div class="ed hide" id="ed" role="dialog" aria-modal="true" aria-label="Editar peça">
+  <div class="ed-top">
+    <button class="ico" id="edClose" aria-label="Fechar">✕</button>
+    <b id="edTitle">Peça</b>
+    <button class="ico" id="edMenu" aria-label="Mais opções">⋯</button>
+  </div>
+  <div class="ed-body">
+    <div class="ed-in">
+      <canvas class="prev" id="edPrev"></canvas>
+      <div>
+        <label for="f-name">Nome da peça</label>
+        <input id="f-name" list="dl-names" autocomplete="off" autocapitalize="characters" placeholder="VESTIDO LONGO">
+        <datalist id="dl-names"></datalist>
+        <div class="chips" id="ch-name"></div>
+        <label for="f-det" style="margin-top:10px">Tamanhos / cores <span style="opacity:.7">(opcional)</span></label>
+        <input id="f-det" autocomplete="off" autocapitalize="characters" placeholder="P, M E G">
+        <div class="chips" id="ch-det"></div>
+        <label for="f-price" style="margin-top:10px">Preço</label>
+        <input id="f-price" class="priceIn" inputmode="decimal" autocomplete="off" placeholder="169,90">
+        <div class="chips" id="ch-price"></div>
+        <div id="edMore" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:6px">
+          <label>Enquadramento da foto</label>
+          <div class="seg" id="fitSeg"><button data-v="fill">Preencher</button><button data-v="whole">Foto inteira</button></div>
+          <label for="f-oy">Posição vertical</label>
+          <div class="inl"><span class="stat">↑</span><input type="range" id="f-oy" min="0" max="1" step="0.01"><span class="stat">↓</span></div>
+          <div class="bar" style="margin-top:12px">
+            <button class="btn ghost" id="mvL">← Mover</button>
+            <button class="btn ghost" id="mvR">Mover →</button>
+            <button class="btn ghost" id="edDel">Excluir peça</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ed-foot">
+    <button class="btn ghost" id="edPrevB">‹ Anterior</button>
+    <button class="btn ghost" id="edCopy">= Anterior</button>
+    <button class="btn" id="edNext">Próxima ›</button>
+  </div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:grid;align-items:end}
+.sheet{background:var(--bg);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + var(--sb));max-width:560px;width:100%;margin:0 auto}
+.sheet h2{font-size:24px}
+.sheet p{color:var(--mut);font-size:14px;margin:6px 0 4px}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--inv);color:var(--invt);padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;max-width:90vw;text-align:center}
+</style>
+<div class="modal hide" id="bulk">
+  <div class="sheet">
+    <h2>Preencher selecionadas</h2>
+    <p>Só os campos preenchidos são aplicados. Deixe em branco o que não quer mudar.</p>
+    <label for="b-name">Nome</label><input id="b-name" list="dl-names" autocapitalize="characters">
+    <label for="b-det">Tamanhos / cores</label><input id="b-det" autocapitalize="characters">
+    <label for="b-price">Preço</label><input id="b-price" inputmode="decimal" class="priceIn">
+    <div class="bar" style="margin-top:16px"><button class="btn ghost grow" id="bCancel">Cancelar</button><button class="btn grow" id="bOk">Aplicar</button></div>
+  </div>
+</div>
+<div class="modal hide" id="ask">
+  <div class="sheet"><h2 id="askT"></h2><p id="askP"></p>
+    <div class="bar" style="margin-top:16px"><button class="btn ghost grow" id="askNo">Cancelar</button><button class="btn acc grow" id="askYes">Confirmar</button></div>
+  </div>
+</div>
+<div class="toast hide" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='gcb-catalogo-v1';
+const DEF={top:'É HORA DE',title:'BRILHAR',sub1:'COLEÇÃO',sub2:'FESTAS',store:'GRAZI COSTA BOUTIQUE',wpp:'',insta:'@grazicostaboutique',notes:'Pix, cartão ou parcelado. Consulte entrega e trocas.',style:'classico',pos:'dir',color:'auto',num:true,acc:'#b3121f',coverOn:true,endOn:true,listOn:false,quality:'leve',cover:null};
+let S={cfg:{...DEF},items:[]};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S.cfg={...DEF,...o.cfg};S.items=Array.isArray(o.items)?o.items:[]}}catch(e){}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+
+/* ---------- armazenamento das fotos (IndexedDB, com reserva em memória) ---------- */
+const mem=new Map();
+const dbp=new Promise(res=>{try{const r=indexedDB.open('gcb-catalogo',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const tx=(mode,fn)=>dbp.then(db=>db?new Promise(ok=>{try{const t=db.transaction('img',mode);const q=fn(t.objectStore('img'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ok(null)}catch(e){ok(null)}}):null);
+const put=(k,v)=>{mem.set(k,v);return tx('readwrite',s=>s.put(v,k))};
+const getB=async k=>mem.has(k)?mem.get(k):(await tx('readonly',s=>s.get(k)))||null;
+const del=k=>{mem.delete(k);return tx('readwrite',s=>s.delete(k))};
+
+const urls=new Map();
+async function thumbURL(id){if(urls.has(id))return urls.get(id);const b=await getB(id+'t')||await getB(id);if(!b)return '';const u=URL.createObjectURL(b);urls.set(id,u);return u}
+const imgCache=new Map();
+async function loadImg(id){if(!id)return null;if(imgCache.has(id))return imgCache.get(id);const b=await getB(id);if(!b)return null;const u=URL.createObjectURL(b);const im=new Image();im.src=u;try{await im.decode()}catch(e){return null}if(imgCache.size>6){const [k,v]=imgCache.entries().next().value;URL.revokeObjectURL(v.src);imgCache.delete(k)}imgCache.set(id,im);return im}
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function scaleBlob(img,max,q){const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(b=>{c.width=0;ok(b)},'image/jpeg',q))}
+async function fileImg(f){const u=URL.createObjectURL(f);const im=new Image();im.src=u;try{await im.decode();return im}catch(e){URL.revokeObjectURL(u);return null}}
+async function importPhoto(f){const im=await fileImg(f);if(!im)return null;const id=uid();const full=await scaleBlob(im,1920,.88);const th=await scaleBlob(im,420,.72);URL.revokeObjectURL(im.src);await put(id,full);await put(id+'t',th);return id}
+
+/* ---------- preço ---------- */
+function parsePrice(v){let s=String(v||'').replace(/[^\d,.]/g,'');if(!s)return null;if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}else if(s.includes('.')){const p=s.split('.');if(p[p.length-1].length===3)s=s.replace(/\./g,'')}const n=parseFloat(s);return isFinite(n)?n:null}
+const fmt=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const priceTxt=v=>{const n=parsePrice(v);return n==null?'':fmt(n)};
+const up=s=>String(s||'').trim().toLocaleUpperCase('pt-BR');
+const title=s=>String(s||'').trim().toLocaleLowerCase('pt-BR').replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase('pt-BR')).replace(/\b(E|De|Da|Do|Com|Em)\b/g,m=>m.toLowerCase());
+
+/* ---------- desenho das páginas (sempre em coordenadas 1080×1920) ---------- */
+const PW=1080,PH=1920;
+function ls(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px'}
+function drawCover(ctx,img,oy=.5){const s=Math.max(PW/img.naturalWidth,PH/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;ctx.drawImage(img,(PW-w)/2,(PH-h)*oy,w,h)}
+function drawPhoto(ctx,img,it){
+  if(!img){ctx.fillStyle='#e9e6e2';ctx.fillRect(0,0,PW,PH);return}
+  if(it&&it.fit==='whole'){
+    const a=document.createElement('canvas');a.width=27;a.height=48;const ac=a.getContext('2d');const s0=Math.max(27/img.naturalWidth,48/img.naturalHeight);ac.drawImage(img,(27-img.naturalWidth*s0)/2,(48-img.naturalHeight*s0)/2,img.naturalWidth*s0,img.naturalHeight*s0);
+    const b=document.createElement('canvas');b.width=135;b.height=240;const bc=b.getContext('2d');bc.imageSmoothingQuality='high';bc.drawImage(a,0,0,135,240);
+    ctx.imageSmoothingQuality='high';ctx.drawImage(b,0,0,PW,PH);ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(0,0,PW,PH);
+    const s=Math.min(PW/img.naturalWidth,PH/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;ctx.drawImage(img,(PW-w)/2,(PH-h)/2,w,h);
+  }else drawCover(ctx,img,it?it.oy??.5:.5);
+}
+function wrap(ctx,txt,max){const out=[];for(const para of String(txt).split('\n')){const w=para.split(/\s+/).filter(Boolean);let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(ctx.measureText(t).width>max&&cur){out.push(cur);cur=x}else cur=t}if(cur)out.push(cur)}return out}
+function lum(ctx,x,y,w,h,k){try{const d=ctx.getImageData(Math.max(0,x*k)|0,Math.max(0,y*k)|0,Math.max(1,w*k)|0,Math.max(1,h*k)|0).data;let s=0,n=0;for(let i=0;i<d.length;i+=16){s+=.299*d[i]+.587*d[i+1]+.114*d[i+2];n++}return s/n}catch(e){return 200}}
+
+function drawLabel(ctx,it,n,k){
+  const c=S.cfg,st=c.style;
+  const el=st==='elegante';
+  const L=[];
+  const nm=el?title(it.name):up(it.name),dt=up(it.det),pr=priceTxt(it.price);
+  const specs=el?[[nm,'400 76px "Bodoni Moda"',0,1.1,880],[dt,'500 28px Poppins',5,1.5,880],[pr,'600 46px Poppins',1,1.4,880]]
+                :[[nm,'700 40px Poppins',4,1.28,470],[dt,'600 32px Poppins',3,1.3,470],[pr,'700 44px Poppins',3,1.3,470]];
+  for(const [t,f,s,lh,mw] of specs){if(!t)continue;ctx.font=f;ls(ctx,s);for(const line of wrap(ctx,t,mw)){L.push({t:line,f,s,h:parseInt(f.split(' ')[1])*lh,w:ctx.measureText(line).width})}}
+  if(!L.length)return;
+  const bw=Math.max(...L.map(l=>l.w)),bh=L.reduce((a,l)=>a+l.h,0);
+  const m=64,bot=el?120:100;
+  let y0=PH-bot-bh;
+  if(el){
+    const g=ctx.createLinearGradient(0,PH-bh-bot-260,0,PH);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,.72)');ctx.fillStyle=g;ctx.fillRect(0,PH-bh-bot-260,PW,bh+bot+260);
+    const al=c.pos==='esq'?'left':c.pos==='centro'?'center':'right',x=al==='left'?m:al==='center'?PW/2:PW-m;
+    ctx.textAlign=al;ctx.textBaseline='alphabetic';ctx.fillStyle='#fff';let y=y0;
+    L.forEach((l,i)=>{y+=l.h;ctx.font=l.f;ls(ctx,l.s);ctx.fillStyle=l.f.startsWith('600 46')?'#fff':l.f.startsWith('500')?'rgba(255,255,255,.85)':'#fff';ctx.fillText(l.t,x,y-l.h*.22)});
+    ls(ctx,0);return;
+  }
+  const pad=st==='etiqueta'?34:0;
+  let cx=c.pos==='esq'?m+pad+bw/2:c.pos==='centro'?PW/2:PW-m-pad-bw/2;
+  let ink='#111',shadow=null;
+  if(st==='etiqueta'){
+    ctx.fillStyle='rgba(255,255,255,.93)';ctx.fillRect(cx-bw/2-pad,y0-pad,bw+pad*2,bh+pad*2-8);
+    ctx.fillStyle=c.acc;ctx.fillRect(cx-bw/2-pad,y0-pad,bw+pad*2,7);
+  }else{
+    let mode=c.color;if(mode==='auto')mode=lum(ctx,cx-bw/2-10,y0-10,bw+20,bh+20,k)>145?'preto':'branco';
+    ink=mode==='preto'?'#111':'#fff';shadow=mode==='preto'?'rgba(255,255,255,.75)':'rgba(0,0,0,.55)';
+  }
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';let y=y0;
+  if(shadow){ctx.shadowColor=shadow;ctx.shadowBlur=14*k}
+  for(const l of L){y+=l.h;ctx.font=l.f;ls(ctx,l.s);ctx.fillStyle=ink;ctx.fillText(l.t,cx+l.s/2,y-l.h*.24)}
+  ctx.shadowBlur=0;ctx.shadowColor='transparent';ls(ctx,0);
+}
+function drawNum(ctx,n){if(!S.cfg.num)return;ctx.font='600 30px Poppins';ls(ctx,2);const t='Nº '+String(n).padStart(2,'0');const w=ctx.measureText(t).width+44;ctx.fillStyle='rgba(255,255,255,.92)';rr(ctx,56,64,w,58,29);ctx.fill();ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,56+w/2+1,64+31);ls(ctx,0);ctx.textBaseline='alphabetic'}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function star(ctx,x,y,r){ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.18:r;ctx.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}ctx.closePath();ctx.fill()}
+function fitFont(ctx,txt,weight,family,max,maxW,sp){let s=max;for(;s>40;s-=4){ctx.font=`${weight} ${s}px ${family}`;ls(ctx,sp);if(ctx.measureText(txt).width<=maxW)break}return s}
+
+function pageCover(ctx,img){
+  const c=S.cfg;drawPhoto(ctx,img,null);
+  const g=ctx.createLinearGradient(0,880,0,PH);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,.66)');ctx.fillStyle=g;ctx.fillRect(0,880,PW,PH-880);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.font='500 34px Poppins';ls(ctx,14);ctx.fillText(up(c.top),PW/2+7,1250);
+  const T=up(c.title);fitFont(ctx,T,400,'"Bodoni Moda"',210,940,2);ctx.fillText(T,PW/2+1,1450);
+  ctx.font='500 30px Poppins';ls(ctx,10);
+  ctx.textAlign='right';ctx.fillText(up(c.sub1),PW/2-70,1550);ctx.textAlign='left';ctx.fillText(up(c.sub2),PW/2+76,1550);
+  star(ctx,PW/2,1540,26);
+  ctx.textAlign='center';ctx.font='600 26px Poppins';ls(ctx,6);const st=up(c.store);const w=ctx.measureText(st).width+70;
+  ctx.fillStyle=c.acc;ctx.fillRect(PW/2-w/2,1640,w,70);ctx.fillStyle='#fff';ctx.fillText(st,PW/2+3,1685);ls(ctx,0);
+}
+function pageEnd(ctx){
+  const c=S.cfg;ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.fillStyle=c.acc;ctx.fillRect(0,0,PW,14);
+  ctx.textAlign='center';ctx.fillStyle='#111';
+  const st=c.store||'';const words=st.split(/\s+/);
+  fitFont(ctx,up(st),400,'"Bodoni Moda"',96,900,1);const lines=wrap(ctx,up(st),900);let y=430;for(const l of lines){ctx.fillText(l,PW/2,y);y+=110}
+  ctx.fillRect(PW/2-60,y-30,120,3);
+  ctx.font='600 34px Poppins';ls(ctx,10);ctx.fillText('COMO COMPRAR',PW/2+5,y+80);ls(ctx,0);
+  const steps=c.num?['Escolha a peça pelo número no canto da foto','Mande o número da peça e o tamanho no WhatsApp','Combinamos pagamento e entrega']:['Tire print da peça que você gostou','Mande o print e o tamanho no WhatsApp','Combinamos pagamento e entrega'];
+  ctx.font='400 36px Poppins';let yy=y+190;
+  steps.forEach((s,i)=>{ctx.fillStyle=c.acc;ctx.beginPath();ctx.arc(PW/2,yy,30,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='600 30px Poppins';ctx.fillText(i+1,PW/2,yy+11);ctx.fillStyle='#111';ctx.font='400 36px Poppins';const ws=wrap(ctx,s,820);let y2=yy+90;for(const l of ws){ctx.fillText(l,PW/2,y2);y2+=48}yy=y2+70});
+  if(c.wpp){ctx.font='500 28px Poppins';ls(ctx,8);ctx.fillStyle='#6b6b6b';ctx.fillText('WHATSAPP',PW/2+4,yy+30);ls(ctx,0);ctx.fillStyle='#111';fitFont(ctx,c.wpp,600,'Poppins',72,920,1);ctx.fillText(c.wpp,PW/2,yy+120);yy+=200}
+  if(c.insta){ctx.font='500 40px Poppins';ls(ctx,1);ctx.fillStyle='#111';ctx.fillText(c.insta,PW/2,yy+40);yy+=110}
+  if(c.notes){ctx.font='400 32px Poppins';ls(ctx,0);ctx.fillStyle='#555';for(const l of wrap(ctx,c.notes,860)){ctx.fillText(l,PW/2,yy+30);yy+=46}}
+  ls(ctx,0);
+}
+function pageList(ctx,rows,from,page,pages){
+  const c=S.cfg;ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.fillStyle=c.acc;ctx.fillRect(0,0,PW,14);
+  ctx.fillStyle='#111';ctx.textAlign='left';ctx.font='400 72px "Bodoni Moda"';ctx.fillText('Lista de preços',80,200);
+  ctx.font='500 26px Poppins';ls(ctx,6);ctx.fillStyle='#6b6b6b';ctx.fillText(up(c.store)+(pages>1?`  ·  ${page}/${pages}`:''),82,256);ls(ctx,0);
+  let y=350;rows.forEach((it,i)=>{
+    if(i%2===0){ctx.fillStyle='#f4f3f1';ctx.fillRect(60,y-46,PW-120,64)}
+    ctx.fillStyle='#111';ctx.font='600 28px Poppins';ctx.textAlign='left';ctx.fillText(String(from+i+1).padStart(2,'0'),84,y-2);
+    ctx.font='500 28px Poppins';let t=up(it.name)+(it.det?' · '+up(it.det):'');while(ctx.measureText(t).width>640&&t.length>4)t=t.slice(0,-2)+'…';ctx.fillText(t||'—',160,y-2);
+    ctx.textAlign='right';ctx.font='600 28px Poppins';ctx.fillText(priceTxt(it.price)||'consulte',PW-84,y-2);y+=64});
+}
+const PER_LIST=23;
+function pageList_(){const p=[];for(let i=0;i<S.items.length;i+=PER_LIST)p.push(i);return p}
+function plan(){const P=[];const c=S.cfg;if(c.coverOn&&(c.cover||S.items[0]))P.push({k:'cover'});S.items.forEach((it,i)=>P.push({k:'item',it,n:i+1}));if(c.listOn&&S.items.length){const ps=pageList_();ps.forEach((f,j)=>P.push({k:'list',from:f,page:j+1,pages:ps.length}))}if(c.endOn)P.push({k:'end'});return P}
+
+async function renderTo(cv,p,W){
+  const H=Math.round(W*16/9);cv.width=W;cv.height=H;const k=W/PW;const ctx=cv.getContext('2d',{willReadFrequently:false});ctx.setTransform(k,0,0,k,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(p.k==='cover'){pageCover(ctx,await loadImg(S.cfg.cover||(S.items[0]&&S.items[0].id)))}
+  else if(p.k==='item'){drawPhoto(ctx,await loadImg(p.it.id),p.it);drawLabel(ctx,p.it,p.n,k);drawNum(ctx,p.n)}
+  else if(p.k==='list'){pageList(ctx,S.items.slice(p.from,p.from+PER_LIST),p.from,p.page,p.pages)}
+  else pageEnd(ctx);
+}
+const fontsReady=Promise.all(['400 40px "Bodoni Moda"','400 20px Poppins','500 20px Poppins','600 20px Poppins','700 20px Poppins'].map(f=>document.fonts.load(f).catch(()=>{}))).catch(()=>{});
+
+/* ---------- UI: abas ---------- */
+let tab='pecas';
+function go(t){tab=t;$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));$$('.tab').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t!=='pecas')setSel(false);if(t==='capa')drawCap();if(t==='pdf')refreshPdf();window.scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hide'),2600)}
+function ask(t,p){return new Promise(ok=>{$('#askT').textContent=t;$('#askP').textContent=p;$('#ask').classList.remove('hide');$('#askYes').onclick=()=>{$('#ask').classList.add('hide');ok(true)};$('#askNo').onclick=()=>{$('#ask').classList.add('hide');ok(false)}})}
+
+/* ---------- grade de peças ---------- */
+let selMode=false;const sel=new Set();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function drawGrid(){
+  const g=$('#grid');const n=S.items.length;
+  $('#empty').classList.toggle('hide',n>0);$('#topbar').classList.toggle('hide',n===0);
+  const miss=S.items.filter(i=>parsePrice(i.price)==null).length;
+  $('#stat').innerHTML=n?`<b>${n}</b> peças · ${miss?`<span style="color:var(--acc)">${miss} sem preço</span>`:'todas com preço ✓'}`:'';
+  g.innerHTML=S.items.map((it,i)=>`<button class="card${sel.has(it.id)?' sel':''}" data-i="${i}" aria-label="Peça ${i+1}"><img alt="" data-id="${esc(it.id)}"><span class="n">${i+1}</span><span class="t">${it.name?esc(up(it.name)):'<span class="miss">sem nome</span>'}<b>${priceTxt(it.price)?esc(priceTxt(it.price)):'<span class="miss">sem preço</span>'}</b></span></button>`).join('');
+  for(const im of g.querySelectorAll('img')){thumbURL(im.dataset.id).then(u=>{if(u)im.src=u})}
+  $('#selStat').textContent=sel.size+' selecionada(s)';
+}
+$('#grid').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const i=+b.dataset.i;if(selMode){const id=S.items[i].id;sel.has(id)?sel.delete(id):sel.add(id);b.classList.toggle('sel');$('#selStat').textContent=sel.size+' selecionada(s)'}else openEd(i)};
+function setSel(on){selMode=on;if(!on)sel.clear();$('#selBtn').textContent=on?'Concluir':'Selecionar';$('#selbar').classList.toggle('hide',!on);drawGrid()}
+$('#selBtn').onclick=()=>setSel(!selMode);
+$('#selAll').onclick=()=>{S.items.forEach(i=>sel.add(i.id));drawGrid()};
+$('#delSel').onclick=async()=>{if(!sel.size)return;if(!await ask('Excluir '+sel.size+' peça(s)?','As fotos saem do catálogo.'))return;for(const id of sel){del(id);del(id+'t')}S.items=S.items.filter(i=>!sel.has(i.id));save();setSel(false)};
+$('#bulkBtn').onclick=()=>{if(!sel.size)return toast('Toque nas fotos para selecionar');['#b-name','#b-det','#b-price'].forEach(s=>$(s).value='');$('#bulk').classList.remove('hide')};
+$('#bCancel').onclick=()=>$('#bulk').classList.add('hide');
+$('#bOk').onclick=()=>{const nm=$('#b-name').value.trim(),dt=$('#b-det').value.trim(),pr=$('#b-price').value.trim();for(const it of S.items)if(sel.has(it.id)){if(nm)it.name=up(nm);if(dt)it.det=up(dt);if(pr)it.price=pr}$('#bulk').classList.add('hide');save();toast('Aplicado em '+sel.size+' peça(s)');setSel(false);fillLists()};
+
+const fileIn=$('#fileIn');
+$('#addBtn').onclick=$('#addBtn2').onclick=()=>fileIn.click();
+fileIn.onchange=async()=>{
+  const fs=[...fileIn.files];fileIn.value='';if(!fs.length)return;
+  const pr=$('#prog');pr.classList.remove('hide');let ok=0,bad=0;
+  for(let i=0;i<fs.length;i++){pr.textContent=`Preparando foto ${i+1} de ${fs.length}…`;const id=await importPhoto(fs[i]);if(id){S.items.push({id,name:'',det:'',price:'',fit:'fill',oy:.5});ok++;if(ok%6===0){save();drawGrid()}}else bad++}
+  pr.classList.add('hide');save();drawGrid();
+  toast(ok+' foto(s) adicionada(s)'+(bad?` · ${bad} não abriram (use JPG ou PNG)`:''));
+  if(ok&&S.items.length===ok)openEd(0);
+};
+
+/* ---------- editor rápido ---------- */
+const NAMES=['VESTIDO LONGO','VESTIDO MIDI','VESTIDO CURTO','CONJUNTO ALFAIATARIA','CONJUNTO','MACACÃO LONGO','MACAQUINHO','VESTIDO LESE','BLUSA','SAIA','CALÇA','CROPPED','KIMONO','BODY'];
+const DETS=['P','M','G','GG','G1','G2','P AO G','P AO GG','TAM ÚNICO','VERMELHO','PRETO','BRANCO','VERDE','AZUL','ROSA','DOURADO'];
+let cur=-1,prevT;
+const edPrev=$('#edPrev');
+function recentPrices(){const seen=[];for(let i=S.items.length-1;i>=0&&seen.length<8;i--){const t=priceTxt(S.items[i].price);if(t&&!seen.includes(t))seen.push(t)}return seen.sort((a,b)=>parsePrice(a)-parsePrice(b))}
+function usedNames(){const m=new Map();for(const it of S.items){const n=up(it.name);if(n)m.set(n,(m.get(n)||0)+1)}return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0])}
+function fillLists(){const all=[...new Set([...usedNames(),...NAMES])];$('#dl-names').innerHTML=all.map(n=>`<option value="${esc(n)}">`).join('');return all}
+function chips(){
+  const it=S.items[cur];if(!it)return;
+  const all=fillLists().slice(0,16);
+  $('#ch-name').innerHTML=all.map(n=>`<button data-v="${esc(n)}" class="${up(it.name)===n?'on':''}">${esc(n)}</button>`).join('');
+  const dt=up(it.det);$('#ch-det').innerHTML=DETS.map(d=>`<button data-v="${esc(d)}" class="${dt.split(/,\s*| E /).includes(d)?'on':''}">${esc(d)}</button>`).join('');
+  const pt=priceTxt(it.price);$('#ch-price').innerHTML=recentPrices().map(p=>`<button data-v="${esc(p)}" class="${p===pt?'on':''}">${esc(p)}</button>`).join('');
+}
+function joinDet(arr){const sizes=arr;if(sizes.length<2)return sizes.join('');return sizes.slice(0,-1).join(', ')+' E '+sizes[sizes.length-1]}
+$('#ch-name').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=S.items[cur];it.name=b.dataset.v;$('#f-name').value=it.name;upd()};
+$('#ch-det').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=S.items[cur];let parts=up(it.det).split(/,\s*|\s+E\s+/).filter(Boolean);const v=b.dataset.v;parts=parts.includes(v)?parts.filter(x=>x!==v):[...parts,v];it.det=joinDet(parts);$('#f-det').value=it.det;upd()};
+$('#ch-price').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=S.items[cur];it.price=b.dataset.v;$('#f-price').value=it.price;upd()};
+function upd(){save();chips();schedPrev()}
+function schedPrev(){clearTimeout(prevT);prevT=setTimeout(async()=>{const it=S.items[cur];if(!it)return;await fontsReady;const W=Math.min(720,Math.round(edPrev.clientWidth*(devicePixelRatio||1))||540);await renderTo(edPrev,{k:'item',it,n:cur+1},W)},120)}
+function openEd(i){
+  if(i<0||i>=S.items.length)return;cur=i;const it=S.items[i];
+  $('#ed').classList.remove('hide');document.body.style.overflow='hidden';
+  $('#edTitle').textContent=`Peça ${i+1} de ${S.items.length}`;
+  $('#f-name').value=it.name||'';$('#f-det').value=it.det||'';$('#f-price').value=it.price?priceTxt(it.price)||it.price:'';
+  $('#f-oy').value=it.oy??.5;$$('#fitSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(it.fit||'fill')));
+  $('#edPrevB').disabled=i===0;$('#edCopy').disabled=i===0;$('#edNext').textContent=i===S.items.length-1?'Concluir ✓':'Próxima ›';
+  chips();schedPrev();
+}
+function closeEd(){$('#ed').classList.add('hide');document.body.style.overflow='';$('#edMore').classList.add('hide');cur=-1;drawGrid()}
+$('#edClose').onclick=closeEd;
+$('#edMenu').onclick=()=>$('#edMore').classList.toggle('hide');
+$('#f-name').oninput=e=>{S.items[cur].name=up(e.target.value);upd()};
+$('#f-det').oninput=e=>{S.items[cur].det=up(e.target.value);upd()};
+$('#f-price').oninput=e=>{S.items[cur].price=e.target.value;save();schedPrev()};
+$('#f-price').onblur=e=>{const t=priceTxt(e.target.value);if(t&&cur>=0){e.target.value=t;S.items[cur].price=t;upd()}};
+$('#f-price').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#edNext').click()}};
+$('#f-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#f-price').focus()}};
+$('#f-det').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#f-price').focus()}};
+$('#f-oy').oninput=e=>{S.items[cur].oy=+e.target.value;save();schedPrev()};
+$('#fitSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.items[cur].fit=b.dataset.v;$$('#fitSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();schedPrev()};
+$('#edPrevB').onclick=()=>openEd(cur-1);
+$('#edNext').onclick=()=>{const t=priceTxt($('#f-price').value);if(t)S.items[cur].price=t;save();cur<S.items.length-1?openEd(cur+1):closeEd()};
+$('#edCopy').onclick=()=>{const a=S.items[cur-1],it=S.items[cur];if(!a)return;it.name=a.name;it.det=a.det;it.price=a.price;openEd(cur);save();toast('Copiado da peça '+cur)};
+$('#mvL').onclick=()=>{if(cur<1)return;const a=S.items;[a[cur-1],a[cur]]=[a[cur],a[cur-1]];save();openEd(cur-1)};
+$('#mvR').onclick=()=>{const a=S.items;if(cur>=a.length-1)return;[a[cur+1],a[cur]]=[a[cur],a[cur+1]];save();openEd(cur+1)};
+$('#edDel').onclick=async()=>{if(!await ask('Excluir esta peça?','A foto sai do catálogo.'))return;const it=S.items[cur];del(it.id);del(it.id+'t');S.items.splice(cur,1);save();if(!S.items.length)return closeEd();openEd(Math.min(cur,S.items.length-1))};
+document.addEventListener('keydown',e=>{if($('#ed').classList.contains('hide'))return;if(e.key==='Escape')closeEd()});
+
+/* ---------- capa e estilo ---------- */
+const ACCS=['#b3121f','#111111','#1f5a3c','#b08d57','#c76b8a','#2b3a67'];
+let pv='cover';
+function bindCfg(){
+  $$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox'){el.checked=!!S.cfg[k];el.onchange=()=>{S.cfg[k]=el.checked;save();drawCap()}}else{el.value=S.cfg[k]??'';el.oninput=()=>{S.cfg[k]=el.value;save();drawCap()}}});
+  $$('[data-seg]').forEach(g=>{const k=g.dataset.seg;const set=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cfg[k]));set();g.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg[k]=b.dataset.v;set();save();if(k==='style'||k==='pos'||k==='color'){pv='sample';setPv()}drawCap();if(k==='quality')refreshPdf()}});
+  $('#sw').innerHTML=ACCS.map(c=>`<button style="background:${c}" data-v="${c}" aria-label="Cor ${c}" aria-pressed="${S.cfg.acc===c}"></button>`).join('');
+  $('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg.acc=b.dataset.v;$$('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.style.setProperty('--acc',S.cfg.acc);save();drawCap()};
+  document.documentElement.style.setProperty('--acc',S.cfg.acc);
+}
+function setPv(){$$('#pvSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pv))}
+$('#pvSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pv=b.dataset.v;setPv();drawCap()};
+let capT;function drawCap(){clearTimeout(capT);capT=setTimeout(async()=>{if(tab!=='capa')return;await fontsReady;const cv=$('#capPrev');const W=Math.min(720,Math.round((cv.clientWidth||300)*(devicePixelRatio||1)));
+  let p={k:pv};if(pv==='sample'){const it=S.items.find(i=>i.name||i.price)||S.items[0]||{id:null,name:'VESTIDO LONGO',det:'P, M E G',price:'179,90',fit:'fill'};p={k:'item',it,n:S.items.indexOf(it)+1||1}}
+  await renderTo(cv,p,W)},150)}
+const coverIn=$('#coverIn');$('#coverBtn').onclick=()=>coverIn.click();
+coverIn.onchange=async()=>{const f=coverIn.files[0];coverIn.value='';if(!f)return;const id=await importPhoto(f);if(!id)return toast('Não consegui abrir essa foto');if(S.cfg.cover){del(S.cfg.cover);del(S.cfg.cover+'t')}S.cfg.cover=id;save();pv='cover';setPv();drawCap()};
+$('#coverClr').onclick=()=>{if(S.cfg.cover){del(S.cfg.cover);del(S.cfg.cover+'t')}S.cfg.cover=null;save();pv='cover';setPv();drawCap()};
+
+/* ---------- PDF ---------- */
+const Q={leve:{W:810,q:.78,kb:150},alta:{W:1080,q:.86,kb:320}};
+function listText(){const c=S.cfg;const l=S.items.map((it,i)=>`${c.num?'Nº '+String(i+1).padStart(2,'0')+' – ':''}${title(it.name)||'Peça'}${it.det?' ('+up(it.det)+')':''} – ${priceTxt(it.price)||'consulte'}`);return `*${c.store||''}*${c.title?' · '+title(c.title):''}\n\n`+l.join('\n')+(c.wpp?`\n\nPedidos: ${c.wpp}`:'')}
+function refreshPdf(){
+  const P=plan();$('#e-pages').textContent=P.length;
+  const mb=P.length*Q[S.cfg.quality].kb/1024;$('#e-size').textContent=P.length?'≈ '+(mb<1?mb.toFixed(1):Math.round(mb))+' MB':'–';
+  const noP=S.items.map((it,i)=>parsePrice(it.price)==null?i:-1).filter(i=>i>=0),noN=S.items.filter(it=>!it.name).length;
+  let w='';if(!S.items.length)w='<div class="warn">Adicione as fotos na aba Peças primeiro.</div>';
+  else if(noP.length)w=`<div class="warn">${noP.length} peça(s) sem preço (nº ${noP.slice(0,8).map(i=>i+1).join(', ')}${noP.length>8?'…':''}). <button id="fixMiss">Preencher agora</button></div>`;
+  else if(noN)w=`<div class="warn">${noN} peça(s) sem nome. O PDF sai só com o preço nelas.</div>`;
+  $('#e-warn').innerHTML=w;const fx=$('#fixMiss');if(fx)fx.onclick=()=>{go('pecas');openEd(noP[0])};
+  if(!$('#e-name').value){const d=new Date();$('#e-name').value=`Catalogo ${title(S.cfg.title)||'Grazi Costa'} ${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}`}
+  $('#genBtn').disabled=!S.items.length;$('#e-list').value=S.items.length?listText():'';
+}
+let outBlob=null,outName='';
+let dl=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+$('#genBtn').onclick=async()=>{
+  if(!window.jspdf){toast('Carregando o gerador… tente de novo em 2 segundos');return}
+  const P=plan();if(!P.length)return;await fontsReady;
+  const {W,q}=Q[S.cfg.quality];const H=Math.round(W*16/9);
+  const doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'pt',format:[405,720],compress:true});
+  $('#genBtn').disabled=true;$('#e-out').classList.add('hide');$('#e-prog').classList.remove('hide');
+  const cv=document.createElement('canvas');
+  try{
+    for(let i=0;i<P.length;i++){
+      $('#e-txt').textContent=`Montando página ${i+1} de ${P.length}…`;$('#e-bar').style.width=(i/P.length*100)+'%';
+      await renderTo(cv,P[i],W);const data=cv.toDataURL('image/jpeg',q);
+      if(i>0)doc.addPage([405,720],'portrait');doc.addImage(data,'JPEG',0,0,405,720,'p'+i,'NONE');
+      await new Promise(r=>setTimeout(r,0));
+    }
+    outBlob=doc.output('blob');outName=($('#e-name').value.trim()||'Catalogo').replace(/[^\p{L}\p{N} ._-]/gu,'')+'.pdf';
+    $('#e-bar').style.width='100%';$('#e-txt').textContent='Pronto!';
+    $('#e-done').textContent=`${P.length} páginas · ${(outBlob.size/1048576).toFixed(1)} MB`;
+    const file=new File([outBlob],outName,{type:'application/pdf'});
+    $('#shareBtn').classList.toggle('hide',!(navigator.canShare&&navigator.canShare({files:[file]})));
+    $('#e-out').classList.remove('hide');
+  }catch(e){toast('Não deu para gerar: '+(e&&e.message||e)+'. Tente a qualidade Leve.')}
+  cv.width=0;$('#genBtn').disabled=false;
+};
+$('#shareBtn').onclick=async()=>{if(!outBlob)return;try{await navigator.share({files:[new File([outBlob],outName,{type:'application/pdf'})],title:outName})}catch(e){if(e&&e.name!=='AbortError')toast('Não abriu o compartilhamento. Use “Baixar PDF”.')}};
+$('#saveBtn').onclick=async()=>{if(!outBlob)return;
+  if(dl){try{await dl.save({filename:outName,data:outBlob});toast('PDF salvo');return}catch(e){if(e&&e.code==='declined')return}}
+  const u=URL.createObjectURL(outBlob);const a=document.createElement('a');a.href=u;a.download=outName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+$('#copyBtn').onclick=async()=>{const t=$('#e-list');try{await navigator.clipboard.writeText(t.value);toast('Lista copiada')}catch(e){t.select();toast('Selecionei o texto — toque em Copiar')}};
+$('#resetBtn').onclick=async()=>{if(!await ask('Começar catálogo novo?','Todas as fotos e preços deste catálogo serão apagados deste aparelho.'))return;for(const it of S.items){del(it.id);del(it.id+'t')}S.items=[];save();outBlob=null;$('#e-out').classList.add('hide');$('#e-prog').classList.add('hide');go('pecas');drawGrid()};
+
+/* ---------- início ---------- */
+bindCfg();drawGrid();fillLists();
+window.addEventListener('resize',()=>{if(tab==='capa')drawCap()});
+}
+</script>
+</body>
+</html>
