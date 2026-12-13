@@ -78,9 +78,9 @@ header p{margin:0;font-size:12px;color:var(--mut)}
   <input type="file" id="fileIn" accept="image/*" multiple hidden>
   <div class="bar" id="topbar">
     <button class="btn grow" id="addBtn">+ Fotos</button>
-    <button class="btn ghost" id="libBtn">Acervo</button>
-    <button class="btn ghost" id="xlsBtn">Planilha</button>
-    <button class="btn ghost" id="selBtn">Selecionar</button>
+    <button class="btn grow" id="xlsBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 3.5v17"/></svg>Planilha Excel</button>
+    <button class="btn ghost grow" id="libBtn">Acervo</button>
+    <button class="btn ghost grow" id="selBtn">Selecionar</button>
     <div class="stat" id="stat" style="flex-basis:100%"></div>
   </div>
   <div id="prog" class="hide"><div class="stat" id="progT"></div><div class="pbar"><i id="progB"></i></div></div>
@@ -107,6 +107,9 @@ header p{margin:0;font-size:12px;color:var(--mut)}
 <style>
 .two{display:grid;gap:18px}
 @media(min-width:760px){.two{grid-template-columns:300px minmax(0,1fr);align-items:start}.two>div:first-child{position:sticky;top:12px}}
+@media(max-width:759px){#t-estilo{padding-top:0}.two{gap:6px}.pvbox{position:sticky;top:0;z-index:8;background:var(--bg);margin:0 -16px;padding:8px 16px 8px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center}
+ .pvbox .prev{height:min(38vh,340px);width:auto;max-width:none;margin:0;border-radius:10px}
+ .pvbox .pv-tabs{flex-direction:column;margin:0;flex:0 0 92px}.pvbox .pv-tabs button{min-height:44px;flex:none}}
 .prev{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:14px;background:var(--soft);display:block;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.14)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:10px;background:var(--soft);font-size:14px;font-weight:500}
@@ -131,7 +134,7 @@ legend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;pad
 </style>
 <section class="tab wrap hide" id="t-estilo">
   <div class="two">
-    <div>
+    <div class="pvbox">
       <canvas class="prev" id="capPrev"></canvas>
       <div class="pv-tabs seg" id="pvSeg">
         <button data-v="cover" aria-pressed="true">Capa</button>
@@ -143,7 +146,7 @@ legend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;pad
       <fieldset style="margin-top:0;border-top:0"><legend>Fontes deste catálogo</legend>
         <div class="fonts" id="fontSets"></div>
       </fieldset>
-      <fieldset><legend>Capa</legend>
+      <fieldset data-pv="cover"><legend>Capa</legend>
         <label>Modelo</label>
         <div class="seg" data-seg="cover">
           <button data-v="classica">Clássica</button><button data-v="moldura">Moldura</button><button data-v="revista">Revista</button>
@@ -162,7 +165,7 @@ legend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;pad
         <input type="file" id="coverIn" accept="image/*" hidden>
         <label class="chk"><input type="checkbox" data-k="coverOn"> Incluir capa</label>
       </fieldset>
-      <fieldset><legend>Etiqueta das peças</legend>
+      <fieldset data-pv="sample"><legend>Etiqueta das peças</legend>
         <label>Estilo</label>
         <div class="seg" data-seg="style">
           <button data-v="assinatura">Assinatura</button><button data-v="etiqueta">Tag</button><button data-v="script">Manuscrita</button><button data-v="faixa">Faixa</button><button data-v="classico">Original</button>
@@ -180,16 +183,17 @@ legend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;pad
         <div class="seg" data-seg="orderPos" style="margin-bottom:6px"><button data-v="peca">Junto do preço</button><button data-v="topo">No topo</button></div>
         <label class="chk"><input type="checkbox" data-k="logoOn"> Monograma GC em todas as páginas</label>
         <label>Cor de destaque</label>
+        <p class="hint" style="margin:0 0 8px">Pinta o botão “Quero esta peça”, o número, a Tag, a Faixa e a página final.</p>
         <div class="sw" id="sw"></div>
       </fieldset>
-      <fieldset><legend>Preço pelo custo</legend>
+      <fieldset data-pv="sample"><legend>Preço pelo custo</legend>
         <p class="hint">Opcional. Com um multiplicador, aparece o campo “Custo” na peça e o preço é calculado e arredondado. O custo nunca sai no PDF.</p>
         <div class="row2">
           <div><label for="c-mk">Multiplicador (ex.: 2,2)</label><input id="c-mk" data-k="markup" inputmode="decimal" placeholder="desligado"></div>
           <div><label for="c-rd">Arredondar para</label><select id="c-rd" data-k="round"><option value="990">…9,90 (179,90)</option><option value="90">…,90 (172,90)</option><option value="0">sem arredondar</option></select></div>
         </div>
       </fieldset>
-      <fieldset><legend>Loja e página final</legend>
+      <fieldset data-pv="end"><legend>Loja e página final</legend>
         <div class="row2">
           <div><label for="c-wpp">WhatsApp</label><input id="c-wpp" data-k="wpp" inputmode="tel"></div>
           <div><label for="c-insta">Instagram</label><input id="c-insta" data-k="insta"></div>
@@ -372,7 +376,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:600}
 .xt td,.xt th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
 .xt th{color:var(--mut);font-weight:500}
 .xt td:last-child,.xt th:last-child{text-align:right;white-space:nowrap}
-.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--inv);color:var(--invt);padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));transform:translateX(-50%);background:var(--inv);color:var(--invt);padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;max-width:90vw;text-align:center}
 </style>
 <div class="modal hide" id="bulk">
   <div class="sheet">
@@ -499,6 +503,8 @@ function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w
 function star(ctx,x,y,r){ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?r*.16:r;ctx.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}ctx.closePath();ctx.fill()}
 function hex2l(h){const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h||'');if(!m)return 0;return .299*parseInt(m[1],16)+.587*parseInt(m[2],16)+.114*parseInt(m[3],16)}
 const accOnDark=()=>hex2l(S.cfg.acc)<70?'#ffffff':S.cfg.acc;
+const isBlack=()=>hex2l(S.cfg.acc)<40;
+function mixK(h,t){const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h||'#111111');const c=[1,2,3].map(i=>Math.round(parseInt(m[i],16)*(1-t)));return `rgb(${c.join(',')})`}
 /* logo: full = viewBox 0 0 544 524; mono = 98 4 354 246 */
 function drawLogo(ctx,cx,y,w,color,mono=false){const bx=mono?98:0,by=mono?4:0,bw=mono?354:544,bh=mono?246:524;const s=w/bw;ctx.save();ctx.translate(cx-w/2-bx*s,y-by*s);ctx.scale(s,s);ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();ctx.fillStyle=color;ctx.fill(LOGO,'evenodd');ctx.restore();return bh*s}
 function lum(ctx,x,y,w,h,k){try{const d=ctx.getImageData(Math.max(0,x*k)|0,Math.max(0,y*k)|0,Math.max(1,w*k)|0,Math.max(1,h*k)|0).data;let s=0,n=0;for(let i=0;i<d.length;i+=16){s+=.299*d[i]+.587*d[i+1]+.114*d[i+2];n++}return s/n}catch(e){return 200}}
@@ -543,17 +549,17 @@ function drawLabel(ctx,it,k){
     const pad=58,W=cw+pad*2,mono=58;const H=pad+mono+30+NL.length*58+DL.length*38+(pr!=null?24+78:0)+pad-10;
     const x=al==='left'?m:al==='center'?(PW-W)/2:PW-m-W,y=PH-100-OFF-H,cx=x+W/2;
     ctx.save();ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=30;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,W,H);ctx.restore();
-    ctx.strokeStyle=hex2l(c.acc)>200?'#111':c.acc;ctx.lineWidth=2;ctx.strokeRect(x+14,y+14,W-28,H-28);
-    let yy=y+pad-6;drawLogo(ctx,cx,yy,mono*354/246,'#111',true);yy+=mono+30;
+    ctx.strokeStyle=c.acc;ctx.lineWidth=isBlack()?2:4;ctx.strokeRect(x+14,y+14,W-28,H-28);
+    let yy=y+pad-6;drawLogo(ctx,cx,yy,mono*354/246,c.acc,true);yy+=mono+30;
     ctx.fillStyle='#111';F(ctx,f.DW,46,f.D);for(const l of NL){yy+=58;dT(ctx,l,cx+3,yy-12,6)}
     F(ctx,500,24,f.T);ctx.fillStyle='#5a5a5a';for(const l of DL){yy+=38;dT(ctx,l,cx+2,yy-8,5)}
-    if(pr!=null){yy+=12;ctx.fillStyle='#111';ctx.fillRect(cx-28,yy,56,2);yy+=12+78;drawPrice(ctx,pr,cx,yy-14,'center',f.PF?54:62,...PFam(),'#111')}
+    if(pr!=null){yy+=12;ctx.fillStyle=c.acc;ctx.fillRect(cx-28,yy,56,2);yy+=12+78;drawPrice(ctx,pr,cx,yy-14,'center',f.PF?54:62,...PFam(),c.acc)}
     return;
   }
   if(st==='faixa'){
     F(ctx,f.DW,50,f.D);const NL=nm?wrapT(ctx,up(nm),620,6):[];F(ctx,500,24,f.T);const DL=dt?wrapT(ctx,dt,620,5):[];
     const H=Math.max(200,70+NL.length*62+DL.length*38);const y=PH-H-70-OFF;
-    ctx.fillStyle='rgba(14,14,14,.8)';ctx.fillRect(0,y,PW,H);ctx.fillStyle=accOnDark();ctx.fillRect(0,y,PW,4);
+    ctx.globalAlpha=.86;ctx.fillStyle=isBlack()?'#0e0e0e':mixK(c.acc,.18);ctx.fillRect(0,y,PW,H);ctx.globalAlpha=1;ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(0,y,PW,3);
     let yy=y+34;ctx.fillStyle='#fff';F(ctx,f.DW,50,f.D);for(const l of NL){yy+=62;dT(ctx,l,m,yy-14,6,'left')}
     F(ctx,500,24,f.T);ctx.fillStyle='rgba(255,255,255,.78)';for(const l of DL){yy+=38;dT(ctx,l,m,yy-8,5,'left')}
     if(pr!=null){ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(PW-m-priceW(ctx,pr,70,...PFam())-40,y+44,1.5,H-88);drawPrice(ctx,pr,PW-m,y+H/2+24,'right',f.PF?60:70,...PFam(),'#fff')}
@@ -576,8 +582,8 @@ function waGlyph(ctx,x,y,r){ctx.fillStyle='#25d366';ctx.beginPath();ctx.arc(x,y,
   ctx.lineCap='round';ctx.lineWidth=r*.2;ctx.beginPath();ctx.arc(x,y,r*.27,Math.PI*.7,Math.PI*1.6);ctx.stroke();ctx.lineCap='butt'}
 function drawBadges(ctx,it,n,links,k){
   const c=S.cfg,f=FS(),top=c.orderPos==='topo';
-  if(c.num){ctx.save();ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=16;ctx.fillStyle='rgba(255,255,255,.94)';ctx.beginPath();ctx.arc(110,118,50,0,7);ctx.fill();ctx.restore();
-    ctx.fillStyle='#111';F(ctx,500,15,f.T);dT(ctx,'Nº',110,100,2);{const [pf,pw]=PFam();F(ctx,pw,f.PF?36:42,pf)};dT(ctx,String(n).padStart(2,'0'),110,146,1)}
+  if(c.num){ctx.save();ctx.shadowColor='rgba(0,0,0,.22)';ctx.shadowBlur=16;ctx.fillStyle=isBlack()?'rgba(255,255,255,.94)':c.acc;ctx.beginPath();ctx.arc(110,118,50,0,7);ctx.fill();ctx.restore();
+    ctx.fillStyle=isBlack()?'#111':'#fff';F(ctx,500,15,f.T);dT(ctx,'Nº',110,100,2);{const [pf,pw]=PFam();F(ctx,pw,f.PF?36:42,pf)};dT(ctx,String(n).padStart(2,'0'),110,146,1)}
   const url=c.orderOn&&waURL(`Olá! Quero a peça Nº ${String(n).padStart(2,'0')}${it.name?' – '+tc(it.name):''}${priceTxt(it.price)?' ('+priceTxt(it.price)+')':''} do catálogo ${tc(c.title)}. Meu tamanho: `);
   if(c.logoOn){const w=190,x=top&&url?PW/2:PW-70-w/2,y=62;const dark=lum(ctx,x-w/2,y,w,w*.96,k)>150;
     ctx.save();if(!dark){ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=18}drawLogo(ctx,x,y,w,dark?'#111':'#fff');ctx.restore()}
@@ -588,8 +594,9 @@ function drawBadges(ctx,it,n,links,k){
     links.push({x:x-20,y:y-20,w:w+40,h:h+40,url});return}
   const T='QUERO ESTA PEÇA';F(ctx,600,25,f.T);const tw=mT(ctx,T,4),w=tw+130,h=76,y=PH-58-h;
   const al=c.style==='faixa'?'left':c.pos,x=al==='esq'||al==='left'?70:al==='centro'?(PW-w)/2:PW-70-w;
-  ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=22;ctx.fillStyle='#fff';rr(ctx,x,y,w,h,h/2);ctx.fill();ctx.restore();
-  waGlyph(ctx,x+46,y+h/2,24);ctx.fillStyle='#111';F(ctx,600,25,f.T);dT(ctx,T,x+86,y+h/2+9,4,'left');
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=22;ctx.fillStyle=isBlack()?'#111':c.acc;rr(ctx,x,y,w,h,h/2);ctx.fill();ctx.restore();
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;rr(ctx,x+5,y+5,w-10,h-10,(h-10)/2);ctx.stroke();
+  waGlyph(ctx,x+46,y+h/2,24);ctx.fillStyle='#fff';F(ctx,600,25,f.T);dT(ctx,T,x+86,y+h/2+9,4,'left');
   links.push({x:x-16,y:y-16,w:w+32,h:h+32,url});
 }
 
@@ -602,7 +609,7 @@ function pageCover(ctx,img,links){
     if(img)coverImg(ctx,img,56,56,PW-112,1300);else{ctx.fillStyle='#ddd';ctx.fillRect(56,56,PW-112,1300)}
     const g=ctx.createLinearGradient(0,920,0,1356);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=g;ctx.fillRect(56,920,PW-112,436);
     if(top){ctx.fillStyle='#fff';F(ctx,400,112,f.S);dT(ctx,top,PW/2,1315,0)}
-    ctx.fillStyle='#111';const s=fitSize(ctx,T,f.DW,f.D,150,900,14);F(ctx,f.DW,s,f.D);dT(ctx,T,PW/2+s*.07,1356+40+s*.82,s*.14);
+    ctx.fillStyle=c.acc;const s=fitSize(ctx,T,f.DW,f.D,150,900,14);F(ctx,f.DW,s,f.D);dT(ctx,T,PW/2+s*.07,1356+40+s*.82,s*.14);
     subLine(ctx,1600,'#111');
     drawLogo(ctx,PW/2,1662,172,'#111');
     return;
@@ -624,7 +631,7 @@ function pageCover(ctx,img,links){
   drawLogo(ctx,PW/2,ly+150,250,'#fff');
 }
 function pageEnd(ctx,links){
-  const c=S.cfg,f=FS();ctx.fillStyle='#0e0e0e';ctx.fillRect(0,0,PW,PH);const A=accOnDark();
+  const c=S.cfg,f=FS();ctx.fillStyle=isBlack()?'#0e0e0e':mixK(c.acc,.45);ctx.fillRect(0,0,PW,PH);const A=isBlack()?'#fff':'#fff';
   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;ctx.strokeRect(44,44,PW-88,PH-88);
   let y=190;y+=drawLogo(ctx,PW/2,y,300,'#fff')+90;
   ctx.fillStyle='#fff';F(ctx,400,96,f.S);dT(ctx,'Como comprar',PW/2,y+30,0);y+=110;
@@ -639,7 +646,7 @@ function pageEnd(ctx,links){
 const PER_LIST=22;
 function pageList(ctx,rows,from,page,pages){
   const c=S.cfg,f=FS();ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);
-  drawLogo(ctx,PW/2,90,110,'#111',true);ctx.fillStyle='#111';F(ctx,400,92,f.S);dT(ctx,'Lista de preços',PW/2,330,0);
+  drawLogo(ctx,PW/2,90,110,'#111',true);ctx.fillStyle=c.acc;F(ctx,400,92,f.S);dT(ctx,'Lista de preços',PW/2,330,0);
   F(ctx,500,22,f.T);ctx.fillStyle='#777';dT(ctx,up(c.title)+(pages>1?`  ·  ${page}/${pages}`:''),PW/2,385,6);
   let y=480;rows.forEach((it,i)=>{
     ctx.fillStyle='#e6e3df';ctx.fillRect(80,y+22,PW-160,1.5);
@@ -831,13 +838,14 @@ document.addEventListener('keydown',e=>{if(!$('#ed').classList.contains('hide')&
 const ACCS=['#111111','#c8102e','#7a1f2b','#1f5a3c','#b08d57','#c76b8a'];
 let pv='cover';
 function bindCfg(){
-  $$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox'){el.checked=!!S.cfg[k];el.onchange=()=>{S.cfg[k]=el.checked;save();drawCap()}}else{el.value=S.cfg[k]??'';el[el.tagName==='SELECT'?'onchange':'oninput']=()=>{S.cfg[k]=el.value;save();drawCap()}}});
+  const follow=el=>{const fs=el.closest('fieldset');const v=fs&&fs.dataset.pv;if(v&&v!==pv){pv=v;setPv()}};
+  $$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox'){el.checked=!!S.cfg[k];el.onchange=()=>{S.cfg[k]=el.checked;follow(el);save();drawCap()}}else{el.value=S.cfg[k]??'';el.onfocus=()=>{follow(el);drawCap()};el[el.tagName==='SELECT'?'onchange':'oninput']=()=>{S.cfg[k]=el.value;follow(el);save();drawCap()}}});
   $$('[data-seg]').forEach(g=>{const k=g.dataset.seg;const set=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cfg[k]));set();g.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg[k]=b.dataset.v;set();save();if(['style','pos','color'].includes(k)){pv='sample';setPv()}if(k==='cover'){pv='cover';setPv()}$('#colorBox').classList.toggle('hide',S.cfg.style!=='classico');drawCap();if(k==='quality')refreshPdf()}});
   $('#colorBox').classList.toggle('hide',S.cfg.style!=='classico');
   $('#fontSets').innerHTML=Object.entries(SETS).map(([key,f])=>`<button data-v="${key}" aria-pressed="${S.cfg.fset===key}"><b style="font-family:${esc(f.D)};font-weight:${f.DW}">${esc(f.n.toUpperCase())}</b><i style="font-family:${esc(f.S)}">Brilhar</i><small>${esc(f.k)}</small></button>`).join('');
   $('#fontSets').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg.fset=b.dataset.v;$$('#fontSets button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();drawCap()};
   $('#sw').innerHTML=ACCS.map(c=>`<button style="background:${c}" data-v="${c}" aria-label="Cor ${c}" aria-pressed="${S.cfg.acc===c}"></button>`).join('');
-  $('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg.acc=b.dataset.v;$$('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();drawCap()};
+  $('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg.acc=b.dataset.v;$$('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(pv==='cover'){pv='sample';setPv()}save();drawCap()};
 }
 function setPv(){$$('#pvSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pv))}
 $('#pvSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pv=b.dataset.v;setPv();drawCap()};
