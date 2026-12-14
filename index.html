@@ -296,6 +296,9 @@ legend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;pad
 </main>
 
 <style>
+body.typing nav{display:none}
+body.typing .stampbar,body.typing .selbar{bottom:var(--kb,0px)}
+body.typing.stamping{padding-bottom:330px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:var(--sb);z-index:30}
 nav button{flex:1;min-height:64px;font-size:13px;font-weight:500;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button svg{width:22px;height:22px}
@@ -401,7 +404,9 @@ nav button[aria-current=true]{color:var(--ink);font-weight:600}
 <style>
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;display:grid;align-items:end}
 .sheet{background:var(--bg);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + var(--sb));max-width:640px;width:100%;margin:0 auto;max-height:92vh;overflow-y:auto}
-.sheet h2{font-size:28px}
+.sheet{position:relative}
+.sheet h2{font-size:28px;padding-right:48px}
+.xclose{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:18px;display:grid;place-items:center}
 .sheet p{color:var(--mut);font-size:14px;margin:6px 0 4px}
 .sheet .grid{margin:12px 0}
 .crow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -419,7 +424,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));transform:translateX(-50%);background:var(--inv);color:var(--invt);padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;max-width:90vw;text-align:center}
 </style>
 <div class="modal hide" id="bulk">
-  <div class="sheet">
+  <div class="sheet"><button class="xclose" data-close aria-label="Fechar">✕</button>
     <h2>Preencher selecionadas</h2>
     <p>Só os campos preenchidos são aplicados. Deixe em branco o que não quer mudar.</p>
     <label for="b-name">Nome</label><input id="b-name" class="up" list="dl-names" autocapitalize="characters">
@@ -429,7 +434,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:600}
   </div>
 </div>
 <div class="modal hide" id="lib">
-  <div class="sheet">
+  <div class="sheet"><button class="xclose" data-close aria-label="Fechar">✕</button>
     <h2>Acervo</h2>
     <p id="libInfo"></p>
     <input id="libQ" placeholder="Buscar: vestido, conjunto, 179…" autocomplete="off">
@@ -441,7 +446,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:600}
   </div>
 </div>
 <div class="modal hide" id="cats">
-  <div class="sheet">
+  <div class="sheet"><button class="xclose" data-close aria-label="Fechar">✕</button>
     <h2>Meus catálogos</h2>
     <p>Todos ficam salvos neste aparelho. Abra um antigo para gerar o PDF de novo, ou duplique para montar outro aproveitando as fotos.</p>
     <div id="catList"></div>
@@ -452,7 +457,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:600}
   </div>
 </div>
 <div class="modal hide" id="xls">
-  <div class="sheet">
+  <div class="sheet"><button class="xclose" data-close aria-label="Fechar">✕</button>
     <h2>Importar planilha</h2>
     <p>Uma linha por peça, na mesma ordem das fotos. Colunas: <b>Produto</b>, <b>Preço</b> e, se quiser, <b>Tamanhos</b> e <b>Custo</b>. Funciona com Excel (.xlsx) e .csv.</p>
     <div class="bar" style="margin:12px 0 0"><button class="btn grow" id="xlsPick">Escolher planilha</button><button class="btn ghost" id="xlsTpl">Baixar modelo</button></div>
@@ -1021,6 +1026,14 @@ $('#bkIn').onchange=async()=>{const f=$('#bkIn').files[0];$('#bkIn').value='';if
   catch(e){toast('Esse arquivo não é um backup do catálogo')}};
 
 /* ---------- início ---------- */
+/* janelas: ✕, tocar fora e tecla Esc fecham */
+document.addEventListener('click',e=>{const x=e.target.closest('[data-close]');if(x){x.closest('.modal').classList.add('hide');return}const m=e.target.classList&&e.target.classList.contains('modal')?e.target:null;if(m){if(m.id==='ask')$('#askNo').click();else m.classList.add('hide')}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=[...$$('.modal')].find(x=>!x.classList.contains('hide'));if(m){if(m.id==='ask')$('#askNo').click();else m.classList.add('hide')}});
+/* teclado aberto: esconde a barra de abas e mede a altura do teclado */
+function kbSync(){const vv=window.visualViewport;const ed=!$('#ed').classList.contains('hide');const a=document.activeElement;const typing=!ed&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'&&a.type!=='file'&&a.type!=='color';
+  document.body.classList.toggle('typing',!!typing);if(vv){const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.body.style.setProperty('--kb',kb+'px')}}
+document.addEventListener('focusin',()=>setTimeout(kbSync,50));document.addEventListener('focusout',()=>setTimeout(kbSync,120));
+if(window.visualViewport){visualViewport.addEventListener('resize',kbSync);visualViewport.addEventListener('scroll',kbSync)}
 bindCfg();drawGrid();fillLists();updHeader();
 try{if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.addEventListener('resize',()=>{if(tab==='estilo')drawCap()});
